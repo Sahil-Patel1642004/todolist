@@ -1,0 +1,105 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+    <div class="col-md-10 mx-auto">
+        <h3 class="mb-4">Admin Dashboard</h3>
+
+        <div class="row mb-4">
+            <div class="col-md-4 mb-3">
+                <div class="card text-bg-primary h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Total Tasks</h5>
+                        <p class="display-6">{{ total_tasks }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card text-bg-success h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Completed Tasks</h5>
+                        <p class="display-6">{{ completed_tasks }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card text-bg-warning h-100">
+                    <div class="card-body text-center">
+                        <h5 class="card-title">Pending Tasks</h5>
+                        <p class="display-6">{{ pending_tasks }}</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        Employees & Task Count
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table mb-0 table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Employee</th>
+                                    <th class="text-end">Tasks</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for emp in employee_stats %}
+                                <tr>
+                                    <td>{{ emp.username }}</td>
+                                    <td class="text-end">{{ emp.task_count }}</td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="2" class="text-center text-muted">No employees yet.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-md-6 mb-4">
+                <div class="card h-100">
+                    <div class="card-header">
+                        Recent Tasks
+                    </div>
+                    <div class="card-body p-0">
+                        <table class="table mb-0 table-striped">
+                            <thead>
+                                <tr>
+                                    <th>Title</th>
+                                    <th>Employee</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for task in recent_tasks %}
+                                <tr>
+                                    <td>{{ task.title }}</td>
+                                    <td>{{ task.user.username }}</td>
+                                    <td>
+                                        {% if task.completed %}
+                                            <span class="badge text-bg-success">Completed</span>
+                                        {% else %}
+                                            <span class="badge text-bg-warning">Pending</span>
+                                        {% endif %}
+                                    </td>
+                                </tr>
+                                {% empty %}
+                                <tr>
+                                    <td colspan="3" class="text-center text-muted">No tasks yet.</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
